@@ -1,0 +1,107 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2400" height="2210" viewBox="0 0 2400 2210" role="img" aria-labelledby="title"><title id="title">07-enterprise-platform</title><defs><marker id="head-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#0078D4"/></marker><marker id="head-purple" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#5C2D91"/></marker><marker id="head-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#107C10"/></marker><marker id="head-orange" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#C75300"/></marker><marker id="head-gray" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#64748B"/></marker></defs><rect width="100%" height="100%" fill="#ffffff"/><g font-family="Segoe UI, Arial, sans-serif"><text x="60" y="66" font-size="38" font-weight="650" fill="#000000">Enterprise private AKS | Network, DNS, identity and operations</text>
+<text x="60" y="110" font-size="23" font-weight="400" fill="#000000">Detailed supporting flows for the enterprise HTTPS diagram | Hub/spoke isolation; management is NOT application ingress</text>
+<polyline points="60,128 2340,128" fill="none" stroke="#64748B" stroke-width="1" stroke-linejoin="round"/>
+<text x="60" y="165" font-size="20" font-weight="400" fill="#000000">Platform RG: rg-aks-enterprise-platform-eastus2-20261103 | Hub 10.220.0.0/16 | Spoke 10.221.0.0/16</text>
+<text x="60" y="197.6" font-size="20" font-weight="400" fill="#000000">Azure CNI Overlay + Cilium | Pod CIDR 10.244.0.0/16 | Service CIDR 10.33.0.0/16 | CoreDNS VIP 10.33.0.10</text>
+<rect x="60" y="275" width="730" height="660" rx="16" fill="none" stroke="#C75300" stroke-width="2.5"/>
+<text x="80" y="310" font-size="23" font-weight="650" fill="#000000">HUB VNET | 10.220.0.0/16</text>
+<rect x="930" y="275" width="1410" height="660" rx="16" fill="none" stroke="#0078D4" stroke-width="2.5"/>
+<text x="950" y="310" font-size="23" font-weight="650" fill="#000000">SPOKE VNET | 10.221.0.0/16</text>
+<rect x="95" y="345" width="300" height="240" rx="16" fill="#E8DAEF" stroke="#5C2D91" stroke-width="2.5"/>
+<text x="115" y="380" font-size="23" font-weight="650" fill="#000000">Azure Bastion Basic</text>
+<text x="115" y="417.89" font-size="20" font-weight="400" fill="#000000">10.220.1.0/26 subnet</text>
+<text x="115" y="450.49" font-size="20" font-weight="400" fill="#000000">Browser HTTPS :443</text>
+<text x="115" y="483.09000000000003" font-size="20" font-weight="400" fill="#000000">Private VM SSH :22</text>
+<text x="115" y="515.69" font-size="20" font-weight="400" fill="#000000">VM has no public IP</text>
+<rect x="430" y="345" width="320" height="240" rx="16" fill="#E8DAEF" stroke="#5C2D91" stroke-width="2.5"/>
+<text x="450" y="380" font-size="23" font-weight="650" fill="#000000">Management VM</text>
+<text x="450" y="417.89" font-size="20" font-weight="400" fill="#000000">10.220.2.0/24 subnet</text>
+<text x="450" y="450.49" font-size="20" font-weight="400" fill="#000000">kubectl / Azure CLI</text>
+<text x="450" y="483.09000000000003" font-size="20" font-weight="400" fill="#000000">Entra / managed identity</text>
+<text x="450" y="515.69" font-size="20" font-weight="400" fill="#000000">Private administration</text>
+<polyline points="395,455 430,455" fill="none" stroke="#5C2D91" stroke-width="3" stroke-linejoin="round" stroke-dasharray="10 7" marker-end="url(#head-purple)"/>
+<rect x="95" y="640" width="655" height="240" rx="16" fill="#FFF4CE" stroke="#C75300" stroke-width="2.5"/>
+<text x="115" y="675" font-size="23" font-weight="650" fill="#000000">Azure Firewall Standard | 10.220.0.4</text>
+<text x="115" y="712.89" font-size="20" font-weight="400" fill="#000000">AzureFirewallSubnet 10.220.0.0/26</text>
+<text x="115" y="745.49" font-size="20" font-weight="400" fill="#000000">DNS proxy :53; policy-controlled outbound traffic</text>
+<text x="115" y="778.09" font-size="20" font-weight="400" fill="#000000">AKS/MCR/auth/Monitor allow rules; other egress denied</text>
+<text x="115" y="810.69" font-size="20" font-weight="400" fill="#000000">Internet egress SNAT; no TLS inspection</text>
+<rect x="975" y="345" width="580" height="230" rx="16" fill="#E8DAEF" stroke="#5C2D91" stroke-width="2.5"/>
+<text x="995" y="380" font-size="23" font-weight="650" fill="#000000">Private AKS API / system pool</text>
+<text x="995" y="417.89" font-size="20" font-weight="400" fill="#000000">No public API endpoint; local accounts disabled</text>
+<text x="995" y="450.49" font-size="20" font-weight="400" fill="#000000">System subnet 10.221.0.0/22</text>
+<text x="995" y="483.09000000000003" font-size="20" font-weight="400" fill="#000000">3 x Standard_D4ds_v5, zones 1 / 3</text>
+<text x="995" y="515.69" font-size="20" font-weight="400" fill="#000000">System autoscaler min 3 / max 3; critical taint</text>
+<rect x="1630" y="345" width="650" height="230" rx="16" fill="#CFE4FA" stroke="#0078D4" stroke-width="2.5"/>
+<text x="1650" y="380" font-size="23" font-weight="650" fill="#000000">User pool / application workloads</text>
+<text x="1650" y="417.89" font-size="20" font-weight="400" fill="#000000">User subnet 10.221.4.0/22</text>
+<text x="1650" y="450.49" font-size="20" font-weight="400" fill="#000000">2 x Standard_D4ds_v5 recorded; autoscaler 2-4</text>
+<text x="1650" y="483.09000000000003" font-size="20" font-weight="400" fill="#000000">App pods: two replicas each; HPA 2-4</text>
+<text x="1650" y="515.69" font-size="20" font-weight="400" fill="#000000">Cilium NetworkPolicy; restricted pod security</text>
+<rect x="975" y="640" width="580" height="240" rx="16" fill="#CFE4FA" stroke="#0078D4" stroke-width="2.5"/>
+<text x="995" y="675" font-size="23" font-weight="650" fill="#000000">Private endpoints | 10.221.10.0/24</text>
+<text x="995" y="712.89" font-size="20" font-weight="400" fill="#000000">ACR Premium: acraksent20261103xxxxxx</text>
+<text x="995" y="745.49" font-size="20" font-weight="400" fill="#000000">Key Vault: kv-aks-ent-1103-xxxxxx</text>
+<text x="995" y="778.09" font-size="20" font-weight="400" fill="#000000">Both public network access disabled</text>
+<text x="995" y="810.69" font-size="20" font-weight="400" fill="#000000">Service access HTTPS :443 over private endpoints</text>
+<rect x="1630" y="640" width="650" height="240" rx="16" fill="#CFE4FA" stroke="#0078D4" stroke-width="2.5"/>
+<text x="1650" y="675" font-size="23" font-weight="650" fill="#000000">Application delivery subnets</text>
+<text x="1650" y="712.89" font-size="20" font-weight="400" fill="#000000">AppGateway/WAF: 10.221.9.0/24</text>
+<text x="1650" y="745.49" font-size="20" font-weight="400" fill="#000000">Internal gateway VIP: 10.221.8.10:443</text>
+<text x="1650" y="778.09" font-size="20" font-weight="400" fill="#000000">Ingress subnet: 10.221.8.0/24</text>
+<text x="1650" y="810.69" font-size="20" font-weight="400" fill="#000000">Detailed request/TLS flow on enterprise ingress board</text>
+<polyline points="750,455 865,455 865,460 975,460" fill="none" stroke="#5C2D91" stroke-width="3" stroke-linejoin="round" stroke-dasharray="10 7" marker-end="url(#head-purple)"/>
+<text x="800" y="418" font-size="18" font-weight="400" fill="#000000">API :443</text>
+<polyline points="975,850 870,850 870,1000 440,1000 440,880" fill="none" stroke="#C75300" stroke-width="3" stroke-linejoin="round" stroke-dasharray="10 7" marker-end="url(#head-orange)"/>
+<text x="465" y="981" font-size="20" font-weight="400" fill="#000000">Hub/spoke peering + node UDR: 0.0.0.0/0 -&gt; Firewall 10.220.0.4</text>
+<rect x="60" y="1040" width="1110" height="475" rx="16" fill="#E8DAEF" stroke="#5C2D91" stroke-width="2.5"/>
+<text x="82" y="1078" font-size="25" font-weight="650" fill="#000000">DNS flow | cluster names vs Azure private names</text>
+<text x="82" y="1128.75" font-size="21" font-weight="400" fill="#000000">Pod -&gt; CoreDNS Service 10.33.0.10 (UDP/TCP 53). Names *.svc.cluster.local resolve from</text>
+<text x="82" y="1158.78" font-size="21" font-weight="400" fill="#000000">Kubernetes Service/Endpoint data without Azure DNS.</text>
+<text x="82" y="1201.81" font-size="21" font-weight="400" fill="#000000">External/private Azure names -&gt; CoreDNS upstream using VNet DNS -&gt; Firewall DNS proxy</text>
+<text x="82" y="1231.84" font-size="21" font-weight="400" fill="#000000">10.220.0.4 -&gt; Azure resolver 168.63.129.16.</text>
+<text x="82" y="1274.87" font-size="21" font-weight="400" fill="#000000">Private zones linked to hub + spoke: privatelink.eastus2.azmk8s.io, privatelink.azurecr.io,</text>
+<text x="82" y="1304.8999999999999" font-size="21" font-weight="400" fill="#000000">privatelink.vaultcore.azure.net.</text>
+<text x="82" y="1347.9299999999998" font-size="21" font-weight="400" fill="#000000">ACR / Key Vault / private API resolve to private IPs. Management VM also uses the hub DNS</text>
+<text x="82" y="1377.9599999999998" font-size="21" font-weight="400" fill="#000000">proxy.</text>
+<text x="82" y="1420.9899999999998" font-size="21" font-weight="400" fill="#000000">No LocalDNS deployment or on-prem DNS resolver was evidenced. Neither is inserted into this</text>
+<text x="82" y="1451.0199999999998" font-size="21" font-weight="400" fill="#000000">deployed topology.</text>
+<rect x="1230" y="1040" width="1110" height="475" rx="16" fill="#F3F2F1" stroke="#64748B" stroke-width="2.5"/>
+<text x="1252" y="1078" font-size="25" font-weight="650" fill="#000000">Private images, secrets and workload identity</text>
+<text x="1252" y="1128.75" font-size="21" font-weight="400" fill="#000000">Kubelet/container runtime -&gt; private ACR HTTPS :443 -&gt; image layers. Kubelet managed</text>
+<text x="1252" y="1158.78" font-size="21" font-weight="400" fill="#000000">identity has AcrPull; image pull is not a browser request.</text>
+<text x="1252" y="1201.81" font-size="21" font-weight="400" fill="#000000">Projected service-account token -&gt; Microsoft Entra token exchange -&gt; workload identity -&gt;</text>
+<text x="1252" y="1231.84" font-size="21" font-weight="400" fill="#000000">private Key Vault HTTPS :443.</text>
+<text x="1252" y="1274.87" font-size="21" font-weight="400" fill="#000000">Secrets Store CSI mounts sample-message at /mnt/secrets-store; app identity is scoped to</text>
+<text x="1252" y="1304.8999999999999" font-size="21" font-weight="400" fill="#000000">that secret, not vault-wide access.</text>
+<text x="1252" y="1347.9299999999998" font-size="21" font-weight="400" fill="#000000">Gateway has its own federated identity for internal-gateway-cert; AppGateway has a separate</text>
+<text x="1252" y="1377.9599999999998" font-size="21" font-weight="400" fill="#000000">managed identity for frontend-tls.</text>
+<text x="1252" y="1420.9899999999998" font-size="21" font-weight="400" fill="#000000">Entra authentication is an identity/control-plane flow; it does not carry the application</text>
+<text x="1252" y="1451.0199999999998" font-size="21" font-weight="400" fill="#000000">response or replace private network access.</text>
+<rect x="60" y="1580" width="1110" height="440" rx="16" fill="#FFF4CE" stroke="#C75300" stroke-width="2.5"/>
+<text x="82" y="1618" font-size="25" font-weight="650" fill="#000000">Egress and return-path correctness</text>
+<text x="82" y="1668.75" font-size="21" font-weight="400" fill="#000000">Non-private pod outbound traffic uses overlay node SNAT, then node subnet UDR -&gt; hub</text>
+<text x="82" y="1698.78" font-size="21" font-weight="400" fill="#000000">Firewall -&gt; permitted external endpoint.</text>
+<text x="82" y="1741.81" font-size="21" font-weight="400" fill="#000000">Private endpoint access remains private using more-specific VNet routes; do not draw ACR/Key</text>
+<text x="82" y="1771.84" font-size="21" font-weight="400" fill="#000000">Vault as public internet destinations.</text>
+<text x="82" y="1814.87" font-size="21" font-weight="400" fill="#000000">Node and management subnets route default traffic through Firewall. Application Gateway</text>
+<text x="82" y="1844.8999999999999" font-size="21" font-weight="400" fill="#000000">subnet intentionally has no default Firewall UDR.</text>
+<text x="82" y="1887.9299999999998" font-size="21" font-weight="400" fill="#000000">AppGateway needs direct infrastructure egress and a symmetric public frontend return path.</text>
+<text x="82" y="1917.9599999999998" font-size="21" font-weight="400" fill="#000000">The hub Firewall is NOT an ingress hop.</text>
+<text x="82" y="1960.9899999999998" font-size="21" font-weight="400" fill="#000000">NetworkPolicy + DNS + Azure routes + Firewall rules must all permit a flow; a DNS answer</text>
+<text x="82" y="1991.0199999999998" font-size="21" font-weight="400" fill="#000000">alone does not grant reachability.</text>
+<rect x="1230" y="1580" width="1110" height="440" rx="16" fill="#F3F2F1" stroke="#64748B" stroke-width="2.5"/>
+<text x="1252" y="1618" font-size="25" font-weight="650" fill="#000000">Monitoring, scaling and management controls</text>
+<text x="1252" y="1668.75" font-size="21" font-weight="400" fill="#000000">Container Insights agents -&gt; allowed Azure Monitor / Log Analytics HTTPS endpoints through</text>
+<text x="1252" y="1698.78" font-size="21" font-weight="400" fill="#000000">node egress controls.</text>
+<text x="1252" y="1741.81" font-size="21" font-weight="400" fill="#000000">AppGateway access/WAF logs and Firewall diagnostics -&gt; Log Analytics through Azure</text>
+<text x="1252" y="1771.84" font-size="21" font-weight="400" fill="#000000">diagnostic collection; not application packet hops.</text>
+<text x="1252" y="1814.87" font-size="21" font-weight="400" fill="#000000">Administrator -&gt; Bastion HTTPS -&gt; management VM SSH :22 -&gt; private API HTTPS :443 with Entra</text>
+<text x="1252" y="1844.8999999999999" font-size="21" font-weight="400" fill="#000000">+ Azure RBAC authorization.</text>
+<text x="1252" y="1887.9299999999998" font-size="21" font-weight="400" fill="#000000">HPA adjusts app replicas; cluster autoscaler adjusts user node capacity (2-4). System pool</text>
+<text x="1252" y="1917.9599999999998" font-size="21" font-weight="400" fill="#000000">remains 3. PDB protects voluntary disruption.</text>
+<text x="1252" y="1960.9899999999998" font-size="21" font-weight="400" fill="#000000">Private API disables public FQDN, local admin accounts and AKS Run Command. Saved resource</text>
+<text x="1252" y="1991.0199999999998" font-size="21" font-weight="400" fill="#000000">state is not a production certification.</text>
+<polyline points="60,2100 2340,2100" fill="none" stroke="#64748B" stroke-width="1" stroke-linejoin="round"/>
+<text x="60" y="2124" font-size="19" font-weight="400" fill="#000000">Blue: requests   |   Green dashed: responses / health   |   Purple dashed: DNS / management / identity   |   Orange: egress / cautions</text>
+<text x="60" y="2158" font-size="18" font-weight="400" fill="#000000">Evidence: enterprise network/core/ingress Bicep and rendered workload identity/security configuration. Snapshot through 3 Nov 2026; not a fresh Azure inventory. Historic endpoints are not availability claims.</text></g></svg>

@@ -1,0 +1,109 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2400" height="1810" viewBox="0 0 2400 1810" role="img" aria-labelledby="title"><title id="title">01-routing-evolution</title><defs><marker id="head-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#0078D4"/></marker><marker id="head-purple" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#5C2D91"/></marker><marker id="head-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#107C10"/></marker><marker id="head-orange" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#C75300"/></marker><marker id="head-gray" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#64748B"/></marker></defs><rect width="100%" height="100%" fill="#ffffff"/><g font-family="Segoe UI, Arial, sans-serif"><text x="60" y="66" font-size="38" font-weight="650" fill="#000000">Original AKS lab | LoadBalancer -&gt; NGINX -&gt; Gateway API</text>
+<text x="60" y="110" font-size="23" font-weight="400" fill="#000000">Historical stages on aks-test-eastus2-20261102 | East US 2 | Original cluster later removed</text>
+<polyline points="60,128 2340,128" fill="none" stroke="#64748B" stroke-width="1" stroke-linejoin="round"/>
+<text x="60" y="165" font-size="20" font-weight="400" fill="#000000">Resource group: rg-aks-test-eastus2-20261102 | Azure CNI Overlay | Applications retained across ingress migrations.</text>
+<text x="60" y="197.6" font-size="20" font-weight="400" fill="#000000">Rows below are ALTERNATIVES in time: never chain NGINX, Envoy and AGC as one request path.</text>
+<rect x="60" y="270" width="2280" height="280" rx="16" fill="none" stroke="#64748B" stroke-width="2.5"/>
+<text x="80" y="305" font-size="23" font-weight="650" fill="#000000">STAGE 1 | Direct Kubernetes LoadBalancer Service | No L7 gateway</text>
+<rect x="85" y="340" width="300" height="185" rx="16" fill="#CFE4FA" stroke="#0078D4" stroke-width="2.5"/>
+<text x="105" y="375" font-size="23" font-weight="650" fill="#000000">1 Client</text>
+<text x="105" y="412.89" font-size="20" font-weight="400" fill="#000000">HTTP request to /</text>
+<text x="105" y="445.49" font-size="20" font-weight="400" fill="#000000">No TLS / authentication</text>
+<rect x="560" y="340" width="360" height="185" rx="16" fill="#CFE4FA" stroke="#0078D4" stroke-width="2.5"/>
+<text x="580" y="375" font-size="23" font-weight="650" fill="#000000">2 Azure public L4 LB</text>
+<text x="580" y="412.89" font-size="20" font-weight="400" fill="#000000">203.0.113.20:80</text>
+<text x="580" y="445.49" font-size="20" font-weight="400" fill="#000000">TCP balancing; no path rules</text>
+<rect x="1120" y="340" width="400" height="185" rx="16" fill="#E8DAEF" stroke="#5C2D91" stroke-width="2.5"/>
+<text x="1140" y="375" font-size="23" font-weight="650" fill="#000000">3 AKS service forwarding</text>
+<text x="1140" y="412.89" font-size="20" font-weight="400" fill="#000000">LoadBalancer Service selects</text>
+<text x="1140" y="445.49" font-size="20" font-weight="400" fill="#000000">ready hello-aks endpoint</text>
+<rect x="1740" y="340" width="560" height="185" rx="16" fill="#CFE4FA" stroke="#0078D4" stroke-width="2.5"/>
+<text x="1760" y="375" font-size="23" font-weight="650" fill="#000000">4 hello-aks pod</text>
+<text x="1760" y="412.89" font-size="20" font-weight="400" fill="#000000">Namespace: aks-demo</text>
+<text x="1760" y="445.49" font-size="20" font-weight="400" fill="#000000">One replica; container HTTP :5678</text>
+<text x="1760" y="478.09000000000003" font-size="20" font-weight="400" fill="#000000">Response: Hello from AKS!</text>
+<polyline points="385,430 560,430" fill="none" stroke="#0078D4" stroke-width="3" stroke-linejoin="round" marker-end="url(#head-blue)"/>
+<text x="389" y="413" font-size="18" font-weight="400" fill="#000000">TCP :80</text>
+<polyline points="920,430 1120,430" fill="none" stroke="#0078D4" stroke-width="3" stroke-linejoin="round" marker-end="url(#head-blue)"/>
+<text x="924" y="413" font-size="18" font-weight="400" fill="#000000">L4 / node</text>
+<text x="924" y="438.74" font-size="18" font-weight="400" fill="#000000">forwarding</text>
+<polyline points="1520,430 1740,430" fill="none" stroke="#0078D4" stroke-width="3" stroke-linejoin="round" marker-end="url(#head-blue)"/>
+<text x="1524" y="413" font-size="18" font-weight="400" fill="#000000">HTTP :5678</text>
+<rect x="60" y="585" width="2280" height="280" rx="16" fill="none" stroke="#64748B" stroke-width="2.5"/>
+<text x="80" y="620" font-size="23" font-weight="650" fill="#000000">STAGE 2 | Kubernetes Ingress API | Managed NGINX</text>
+<rect x="85" y="655" width="300" height="185" rx="16" fill="#CFE4FA" stroke="#0078D4" stroke-width="2.5"/>
+<text x="105" y="690" font-size="23" font-weight="650" fill="#000000">1 Client</text>
+<text x="105" y="727.89" font-size="20" font-weight="400" fill="#000000">Azure-assigned hostname</text>
+<text x="105" y="760.49" font-size="20" font-weight="400" fill="#000000">or 203.0.113.30</text>
+<rect x="560" y="655" width="360" height="185" rx="16" fill="#CFE4FA" stroke="#0078D4" stroke-width="2.5"/>
+<text x="580" y="690" font-size="23" font-weight="650" fill="#000000">2 Azure public L4 LB</text>
+<text x="580" y="727.89" font-size="20" font-weight="400" fill="#000000">203.0.113.30:80</text>
+<text x="580" y="760.49" font-size="20" font-weight="400" fill="#000000">Gateway Service entry point</text>
+<rect x="1120" y="655" width="400" height="185" rx="16" fill="#E8DAEF" stroke="#5C2D91" stroke-width="2.5"/>
+<text x="1140" y="690" font-size="23" font-weight="650" fill="#000000">3 NGINX proxy pods</text>
+<text x="1140" y="727.89" font-size="20" font-weight="400" fill="#000000">Ingress: test-apps</text>
+<text x="1140" y="760.49" font-size="20" font-weight="400" fill="#000000">Class: webapprouting...</text>
+<text x="1140" y="793.09" font-size="20" font-weight="400" fill="#000000">Chooses /app-a or /app-b</text>
+<rect x="1740" y="655" width="560" height="185" rx="16" fill="#CFE4FA" stroke="#0078D4" stroke-width="2.5"/>
+<text x="1760" y="690" font-size="23" font-weight="650" fill="#000000">4 Application pods</text>
+<text x="1760" y="727.89" font-size="20" font-weight="400" fill="#000000">Namespace: aks-routing-demo</text>
+<text x="1760" y="760.49" font-size="20" font-weight="400" fill="#000000">test-app-a:80 -&gt; pod :5678</text>
+<text x="1760" y="793.09" font-size="20" font-weight="400" fill="#000000">test-app-b:80 -&gt; pod :5678</text>
+<polyline points="385,745 560,745" fill="none" stroke="#0078D4" stroke-width="3" stroke-linejoin="round" marker-end="url(#head-blue)"/>
+<text x="389" y="728" font-size="18" font-weight="400" fill="#000000">HTTP :80</text>
+<polyline points="920,745 1120,745" fill="none" stroke="#0078D4" stroke-width="3" stroke-linejoin="round" marker-end="url(#head-blue)"/>
+<text x="924" y="728" font-size="18" font-weight="400" fill="#000000">AKS service</text>
+<text x="924" y="753.74" font-size="18" font-weight="400" fill="#000000">networking</text>
+<polyline points="1520,745 1740,745" fill="none" stroke="#0078D4" stroke-width="3" stroke-linejoin="round" marker-end="url(#head-blue)"/>
+<text x="1524" y="728" font-size="18" font-weight="400" fill="#000000">HTTP :5678</text>
+<rect x="60" y="900" width="2280" height="280" rx="16" fill="none" stroke="#64748B" stroke-width="2.5"/>
+<text x="80" y="935" font-size="23" font-weight="650" fill="#000000">STAGE 3 | Gateway API | Managed Istio / Envoy | NGINX removed</text>
+<rect x="85" y="970" width="300" height="185" rx="16" fill="#CFE4FA" stroke="#0078D4" stroke-width="2.5"/>
+<text x="105" y="1005" font-size="23" font-weight="650" fill="#000000">1 Client</text>
+<text x="105" y="1042.89" font-size="20" font-weight="400" fill="#000000">Preserved hostname /</text>
+<text x="105" y="1071.49" font-size="20" font-weight="400" fill="#000000">paths</text>
+<text x="105" y="1104.0900000000001" font-size="20" font-weight="400" fill="#000000">or 48.211.142.221</text>
+<rect x="560" y="970" width="360" height="185" rx="16" fill="#CFE4FA" stroke="#0078D4" stroke-width="2.5"/>
+<text x="580" y="1005" font-size="23" font-weight="650" fill="#000000">2 Azure public L4 LB</text>
+<text x="580" y="1042.89" font-size="20" font-weight="400" fill="#000000">48.211.142.221:80</text>
+<text x="580" y="1075.49" font-size="20" font-weight="400" fill="#000000">Not an HTTP path router</text>
+<rect x="1120" y="970" width="400" height="185" rx="16" fill="#E8DAEF" stroke="#5C2D91" stroke-width="2.5"/>
+<text x="1140" y="1005" font-size="23" font-weight="650" fill="#000000">3 Envoy gateway pods</text>
+<text x="1140" y="1042.89" font-size="20" font-weight="400" fill="#000000">Class: approuting-istio</text>
+<text x="1140" y="1075.49" font-size="20" font-weight="400" fill="#000000">Gateway + HTTPRoute</text>
+<text x="1140" y="1108.09" font-size="20" font-weight="400" fill="#000000">No app sidecar injection</text>
+<rect x="1740" y="970" width="560" height="185" rx="16" fill="#CFE4FA" stroke="#0078D4" stroke-width="2.5"/>
+<text x="1760" y="1005" font-size="23" font-weight="650" fill="#000000">4 Same application pods</text>
+<text x="1760" y="1042.89" font-size="20" font-weight="400" fill="#000000">Services: test-app-a/b:80</text>
+<text x="1760" y="1075.49" font-size="20" font-weight="400" fill="#000000">Ready pod endpoints :5678</text>
+<text x="1760" y="1108.09" font-size="20" font-weight="400" fill="#000000">One replica per app recorded</text>
+<polyline points="385,1060 560,1060" fill="none" stroke="#0078D4" stroke-width="3" stroke-linejoin="round" marker-end="url(#head-blue)"/>
+<text x="389" y="1043" font-size="18" font-weight="400" fill="#000000">HTTP :80</text>
+<polyline points="920,1060 1120,1060" fill="none" stroke="#0078D4" stroke-width="3" stroke-linejoin="round" marker-end="url(#head-blue)"/>
+<text x="924" y="1043" font-size="18" font-weight="400" fill="#000000">AKS service</text>
+<text x="924" y="1068.74" font-size="18" font-weight="400" fill="#000000">networking</text>
+<polyline points="1520,1060 1740,1060" fill="none" stroke="#0078D4" stroke-width="3" stroke-linejoin="round" marker-end="url(#head-blue)"/>
+<text x="1524" y="1043" font-size="18" font-weight="400" fill="#000000">HTTP :5678</text>
+<rect x="60" y="1220" width="1110" height="440" rx="16" fill="#E8DAEF" stroke="#5C2D91" stroke-width="2.5"/>
+<text x="82" y="1258" font-size="25" font-weight="650" fill="#000000">DNS and configuration are separate traffic</text>
+<text x="82" y="1308.75" font-size="21" font-weight="400" fill="#000000">Azure public DNS resolves the cloudapp.azure.com name to the stage-specific public IP. DNS</text>
+<text x="82" y="1338.78" font-size="21" font-weight="400" fill="#000000">does not carry HTTP.</text>
+<text x="82" y="1381.81" font-size="21" font-weight="400" fill="#000000">Managed ExternalDNS later published apps.aks-wayden-test.test -&gt; 48.211.142.221 plus an</text>
+<text x="82" y="1411.84" font-size="21" font-weight="400" fill="#000000">ownership TXT record.</text>
+<text x="82" y="1454.87" font-size="21" font-weight="400" fill="#000000">The .test zone was undelegated: use explicit authoritative lookup or a local DNS override.</text>
+<text x="82" y="1484.8999999999999" font-size="21" font-weight="400" fill="#000000">Normal public resolvers cannot discover it.</text>
+<text x="82" y="1527.9299999999998" font-size="21" font-weight="400" fill="#000000">Ingress/Gateway/HTTPRoute -&gt; controller -&gt; proxy configuration. Those objects are not</text>
+<text x="82" y="1557.9599999999998" font-size="21" font-weight="400" fill="#000000">packet-processing hops.</text>
+<rect x="1230" y="1220" width="1110" height="440" rx="16" fill="#F3F2F1" stroke="#64748B" stroke-width="2.5"/>
+<text x="1252" y="1258" font-size="25" font-weight="650" fill="#000000">Response path, health and important limits</text>
+<text x="1252" y="1308.75" font-size="21" font-weight="400" fill="#000000">Direct LB response: pod -&gt; established L4 connection -&gt; client. Proxy response: pod -&gt; NGINX</text>
+<text x="1252" y="1338.78" font-size="21" font-weight="400" fill="#000000">or Envoy -&gt; LB connection -&gt; client.</text>
+<text x="1252" y="1381.81" font-size="21" font-weight="400" fill="#000000">test-app-a/b use ClusterIP Service port 80 and target port 5678. The proxy can dial</text>
+<text x="1252" y="1411.84" font-size="21" font-weight="400" fill="#000000">discovered pod endpoints directly; a ClusterIP is not always an extra hop.</text>
+<text x="1252" y="1454.87" font-size="21" font-weight="400" fill="#000000">Readiness removes unready application endpoints; liveness restarts failing containers. Azure</text>
+<text x="1252" y="1484.8999999999999" font-size="21" font-weight="400" fill="#000000">LB probes are separate from application requests.</text>
+<text x="1252" y="1527.9299999999998" font-size="21" font-weight="400" fill="#000000">All three stages were HTTP-only. NGINX was a migration stage, not the final design; managed</text>
+<text x="1252" y="1557.9599999999998" font-size="21" font-weight="400" fill="#000000">NGINX support ends November 2026.</text>
+<polyline points="60,1700 2340,1700" fill="none" stroke="#64748B" stroke-width="1" stroke-linejoin="round"/>
+<text x="60" y="1724" font-size="19" font-weight="400" fill="#000000">Blue: requests   |   Green dashed: responses / health   |   Purple dashed: DNS / management / identity   |   Orange: egress / cautions</text>
+<text x="60" y="1758" font-size="18" font-weight="400" fill="#000000">Evidence: original chat plus demo, routing and Gateway API manifests. Snapshot through 3 Nov 2026; not a fresh Azure inventory. Historic endpoints are not availability claims.</text></g></svg>

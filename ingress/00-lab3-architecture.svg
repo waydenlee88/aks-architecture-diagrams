@@ -1,0 +1,125 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2100" height="1660" viewBox="0 0 2100 1660" role="img" aria-labelledby="title desc"><title id="title">Azure Lab 3: private AKS platform architecture</title><desc id="desc">HTTPS ingress through Application Gateway WAF and an internal gateway to two applications; private cluster management through Bastion and a management VM; hub firewall egress; private ACR and Key Vault; identity, autoscaling, and Container Insights.</desc><defs><marker id="head-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#0078D4"/></marker><marker id="head-purple" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#5C2D91"/></marker><marker id="head-orange" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#C75300"/></marker><marker id="head-teal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#0C8599"/></marker><marker id="head-gray" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#64748B"/></marker></defs><rect width="2100" height="1660" fill="white"/><g font-family="Segoe UI, Arial, sans-serif">
+<text x="50" y="62" font-size="40" font-weight="700" fill="#000000"><tspan x="50" dy="0">Azure Lab 3  |  Advanced private AKS platform</tspan></text>
+<text x="50" y="103" font-size="25" font-weight="400" fill="#000000"><tspan x="50" dy="0">aks-enterprise-eastus2-20261103  |  East US 2  |  Separate from the earlier AKS labs</tspan></text>
+<rect x="790" y="130" width="1250" height="1130" rx="16" fill="none" stroke="#0078D4" stroke-width="2.5"/>
+<text x="810" y="170" font-size="26" font-weight="650" fill="#000000"><tspan x="810" dy="0">SPOKE VNET  |  10.221.0.0/16</tspan></text>
+<rect x="830" y="210" width="1170" height="805" rx="16" fill="none" stroke="#0078D4" stroke-width="2.5"/>
+<text x="850" y="250" font-size="26" font-weight="650" fill="#000000"><tspan x="850" dy="0">PRIVATE AKS  |  Logical services + deployed node pools</tspan></text>
+<rect x="50" y="510" width="680" height="545" rx="16" fill="none" stroke="#C75300" stroke-width="2.5"/>
+<text x="70" y="550" font-size="26" font-weight="650" fill="#000000"><tspan x="70" dy="0">HUB VNET  |  10.220.0.0/16</tspan></text>
+<text x="70" y="577" font-size="22" font-weight="400" fill="#000000"><tspan x="70" dy="0">Connected hub / spoke routing</tspan></text>
+<rect x="60" y="190" width="260" height="150" rx="16" fill="#CFE4FA" stroke="#0078D4" stroke-width="2.5"/>
+<text x="80" y="228" font-size="24" font-weight="650" fill="#000000"><tspan x="80" dy="0">1  Client / browser</tspan></text>
+<text x="80" y="262" font-size="22" font-weight="400" fill="#000000"><tspan x="80" dy="0">Public HTTPS</tspan><tspan x="80" dy="29.040000000000003">Lab CA trust required</tspan></text>
+<rect x="390" y="190" width="340" height="150" rx="16" fill="#CFE4FA" stroke="#0078D4" stroke-width="2.5"/>
+<text x="410" y="228" font-size="24" font-weight="650" fill="#000000"><tspan x="410" dy="0">2  Application Gateway</tspan></text>
+<text x="410" y="262" font-size="22" font-weight="400" fill="#000000"><tspan x="410" dy="0">WAF inspection</tspan><tspan x="410" dy="29.040000000000003">Public HTTPS entry</tspan></text>
+<rect x="865" y="315" width="350" height="140" rx="16" fill="#CFE4FA" stroke="#0078D4" stroke-width="2.5"/>
+<text x="885" y="353" font-size="24" font-weight="650" fill="#000000"><tspan x="885" dy="0">3  Internal Gateway API</tspan></text>
+<text x="885" y="387" font-size="22" font-weight="400" fill="#000000"><tspan x="885" dy="0">Private VIP: 10.221.8.10</tspan><tspan x="885" dy="29.040000000000003">HTTPS backend listener</tspan></text>
+<rect x="1420" y="285" width="550" height="350" rx="16" fill="none" stroke="#5C2D91" stroke-width="2.5"/>
+<text x="1440" y="323" font-size="24" font-weight="650" fill="#000000"><tspan x="1440" dy="0">Cilium policy enforcement</tspan></text>
+<rect x="1450" y="350" width="490" height="110" rx="16" fill="#CFE4FA" stroke="#0078D4" stroke-width="2.5"/>
+<text x="1470" y="388" font-size="24" font-weight="650" fill="#000000"><tspan x="1470" dy="0">4a  Application A</tspan></text>
+<text x="1470" y="422" font-size="22" font-weight="400" fill="#000000"><tspan x="1470" dy="0">/app-a  |  Service -&gt; Deployment / Pods</tspan></text>
+<rect x="1450" y="500" width="490" height="110" rx="16" fill="#CFE4FA" stroke="#0078D4" stroke-width="2.5"/>
+<text x="1470" y="538" font-size="24" font-weight="650" fill="#000000"><tspan x="1470" dy="0">4b  Application B</tspan></text>
+<text x="1470" y="572" font-size="22" font-weight="400" fill="#000000"><tspan x="1470" dy="0">/app-b  |  Service -&gt; Deployment / Pods</tspan></text>
+<rect x="865" y="530" width="350" height="100" rx="16" fill="#E8DAEF" stroke="#5C2D91" stroke-width="2.5"/>
+<text x="885" y="568" font-size="24" font-weight="650" fill="#000000"><tspan x="885" dy="0">Private Kubernetes API</tspan></text>
+<text x="885" y="602" font-size="22" font-weight="400" fill="#000000"><tspan x="885" dy="0">No public API access</tspan></text>
+<rect x="865" y="670" width="455" height="180" rx="16" fill="none" stroke="#64748B" stroke-width="2.5"/>
+<text x="885" y="708" font-size="24" font-weight="650" fill="#000000"><tspan x="885" dy="0">System node pool</tspan></text>
+<text x="885" y="742" font-size="22" font-weight="400" fill="#000000"><tspan x="885" dy="0">3 nodes deployed</tspan></text>
+<rect x="890" y="755" width="125" height="60" rx="16" fill="#F3F2F1" stroke="#64748B" stroke-width="2.5"/>
+<text x="910" y="789" font-size="20" font-weight="650" fill="#000000"><tspan x="910" dy="0">Node 1</tspan></text>
+<rect x="1030" y="755" width="125" height="60" rx="16" fill="#F3F2F1" stroke="#64748B" stroke-width="2.5"/>
+<text x="1050" y="789" font-size="20" font-weight="650" fill="#000000"><tspan x="1050" dy="0">Node 2</tspan></text>
+<rect x="1170" y="755" width="125" height="60" rx="16" fill="#F3F2F1" stroke="#64748B" stroke-width="2.5"/>
+<text x="1190" y="789" font-size="20" font-weight="650" fill="#000000"><tspan x="1190" dy="0">Node 3</tspan></text>
+<rect x="1390" y="670" width="560" height="180" rx="16" fill="none" stroke="#64748B" stroke-width="2.5"/>
+<text x="1410" y="708" font-size="24" font-weight="650" fill="#000000"><tspan x="1410" dy="0">User node pool</tspan></text>
+<text x="1410" y="742" font-size="22" font-weight="400" fill="#000000"><tspan x="1410" dy="0">2 nodes deployed</tspan></text>
+<rect x="1420" y="755" width="235" height="60" rx="16" fill="#F3F2F1" stroke="#64748B" stroke-width="2.5"/>
+<text x="1440" y="789" font-size="20" font-weight="650" fill="#000000"><tspan x="1440" dy="0">Node 1</tspan></text>
+<rect x="1685" y="755" width="235" height="60" rx="16" fill="#F3F2F1" stroke="#64748B" stroke-width="2.5"/>
+<text x="1705" y="789" font-size="20" font-weight="650" fill="#000000"><tspan x="1705" dy="0">Node 2</tspan></text>
+<rect x="865" y="895" width="510" height="85" rx="16" fill="#F3F2F1" stroke="#64748B" stroke-width="2.5"/>
+<text x="885" y="933" font-size="24" font-weight="650" fill="#000000"><tspan x="885" dy="0">Autoscaling</tspan></text>
+<text x="885" y="967" font-size="22" font-weight="400" fill="#000000"><tspan x="885" dy="0">Workload / node capacity controls</tspan></text>
+<rect x="1430" y="895" width="520" height="85" rx="16" fill="#D9F3F5" stroke="#0C8599" stroke-width="2.5"/>
+<text x="1450" y="933" font-size="24" font-weight="650" fill="#000000"><tspan x="1450" dy="0">Container Insights agents</tspan></text>
+<text x="1450" y="967" font-size="22" font-weight="400" fill="#000000"><tspan x="1450" dy="0">Cluster logs, metrics, and inventory</tspan></text>
+<text x="865" y="1052" font-size="23" font-weight="650" fill="#000000"><tspan x="865" dy="0">PRIVATE ENDPOINT ACCESS</tspan></text>
+<rect x="865" y="1090" width="510" height="105" rx="16" fill="#F3F2F1" stroke="#64748B" stroke-width="2.5"/>
+<text x="885" y="1128" font-size="24" font-weight="650" fill="#000000"><tspan x="885" dy="0">Private Azure Container Registry</tspan></text>
+<text x="885" y="1162" font-size="22" font-weight="400" fill="#000000"><tspan x="885" dy="0">Images pulled by cluster nodes</tspan></text>
+<rect x="1430" y="1090" width="520" height="105" rx="16" fill="#E8DAEF" stroke="#5C2D91" stroke-width="2.5"/>
+<text x="1450" y="1128" font-size="24" font-weight="650" fill="#000000"><tspan x="1450" dy="0">Private Azure Key Vault</tspan></text>
+<text x="1450" y="1162" font-size="22" font-weight="400" fill="#000000"><tspan x="1450" dy="0">Authorized application secrets access</tspan></text>
+<rect x="80" y="365" width="230" height="125" rx="16" fill="#FFF4CE" stroke="#C75300" stroke-width="2.5"/>
+<text x="100" y="400" font-size="21" font-weight="650" fill="#000000"><tspan x="100" dy="0">External destinations</tspan></text>
+<text x="100" y="437" font-size="22" font-weight="400" fill="#000000"><tspan x="100" dy="0">Internet / Azure</tspan><tspan x="100" dy="29.040000000000003">services</tspan></text>
+<rect x="390" y="615" width="290" height="125" rx="16" fill="#FFF4CE" stroke="#C75300" stroke-width="2.5"/>
+<text x="410" y="653" font-size="24" font-weight="650" fill="#000000"><tspan x="410" dy="0">Azure Firewall</tspan></text>
+<text x="410" y="687" font-size="22" font-weight="400" fill="#000000"><tspan x="410" dy="0">10.220.0.4</tspan><tspan x="410" dy="29.040000000000003">Policy-controlled egress</tspan></text>
+<rect x="80" y="780" width="260" height="125" rx="16" fill="#E8DAEF" stroke="#5C2D91" stroke-width="2.5"/>
+<text x="100" y="818" font-size="24" font-weight="650" fill="#000000"><tspan x="100" dy="0">Azure Bastion</tspan></text>
+<text x="100" y="852" font-size="22" font-weight="400" fill="#000000"><tspan x="100" dy="0">Private VM access</tspan><tspan x="100" dy="29.040000000000003">No public VM endpoint</tspan></text>
+<rect x="390" y="780" width="290" height="125" rx="16" fill="#E8DAEF" stroke="#5C2D91" stroke-width="2.5"/>
+<text x="410" y="818" font-size="24" font-weight="650" fill="#000000"><tspan x="410" dy="0">Management VM</tspan></text>
+<text x="410" y="852" font-size="22" font-weight="400" fill="#000000"><tspan x="410" dy="0">Private administration</tspan><tspan x="410" dy="29.040000000000003">kubectl / Azure tooling</tspan></text>
+<rect x="80" y="1090" width="260" height="105" rx="16" fill="#E8DAEF" stroke="#5C2D91" stroke-width="2.5"/>
+<text x="100" y="1128" font-size="24" font-weight="650" fill="#000000"><tspan x="100" dy="0">Administrator</tspan></text>
+<text x="100" y="1162" font-size="22" font-weight="400" fill="#000000"><tspan x="100" dy="0">Bastion-based access</tspan></text>
+<rect x="865" y="1310" width="510" height="145" rx="16" fill="#E8DAEF" stroke="#5C2D91" stroke-width="2.5"/>
+<text x="885" y="1348" font-size="24" font-weight="650" fill="#000000"><tspan x="885" dy="0">Microsoft Entra ID</tspan></text>
+<text x="885" y="1382" font-size="22" font-weight="400" fill="#000000"><tspan x="885" dy="0">User authentication + Entra RBAC</tspan><tspan x="885" dy="29.040000000000003">OIDC federation / workload identity</tspan><tspan x="885" dy="29.040000000000003">Identity plane; not application ingress</tspan></text>
+<rect x="1480" y="1310" width="500" height="145" rx="16" fill="#D9F3F5" stroke="#0C8599" stroke-width="2.5"/>
+<text x="1500" y="1348" font-size="24" font-weight="650" fill="#000000"><tspan x="1500" dy="0">Azure Monitor</tspan></text>
+<text x="1500" y="1382" font-size="22" font-weight="400" fill="#000000"><tspan x="1500" dy="0">Container Insights</tspan><tspan x="1500" dy="29.040000000000003">Logs + metrics + cluster visibility</tspan></text>
+<polyline points="320,265 390,265" fill="none" stroke="#0078D4" stroke-width="3.5" stroke-linejoin="round" marker-end="url(#head-blue)"/>
+<rect x="320" y="223" width="64" height="34.400000000000006" rx="4" fill="white" fill-opacity="0.97"/>
+<text x="325" y="245" font-size="20" font-weight="500" fill="#000000"><tspan x="325" dy="0">443</tspan></text>
+<polyline points="730,265 765,265 765,385 865,385" fill="none" stroke="#0078D4" stroke-width="3.5" stroke-linejoin="round" marker-end="url(#head-blue)"/>
+<rect x="740" y="343" width="101" height="35.72" rx="4" fill="white" fill-opacity="0.97"/>
+<text x="745" y="366" font-size="21" font-weight="500" fill="#000000"><tspan x="745" dy="0">HTTPS</tspan></text>
+<polyline points="1215,385 1360,385 1360,405 1450,405" fill="none" stroke="#0078D4" stroke-width="3.5" stroke-linejoin="round" marker-end="url(#head-blue)"/>
+<polyline points="1360,405 1360,555 1450,555" fill="none" stroke="#0078D4" stroke-width="3.5" stroke-linejoin="round" marker-end="url(#head-blue)"/>
+<rect x="1235" y="330" width="165" height="35.72" rx="4" fill="white" fill-opacity="0.97"/>
+<text x="1240" y="353" font-size="21" font-weight="500" fill="#000000"><tspan x="1240" dy="0">Route by path</tspan></text>
+<rect x="1220" y="463" width="180" height="35.72" rx="4" fill="white" fill-opacity="0.97"/>
+<text x="1225" y="486" font-size="21" font-weight="500" fill="#000000"><tspan x="1225" dy="0">Service routing</tspan></text>
+<polyline points="865,700 750,700 750,680 680,680" fill="none" stroke="#C75300" stroke-width="3.5" stroke-linejoin="round" stroke-dasharray="10 7" marker-end="url(#head-orange)"/>
+<polyline points="390,680 350,680 350,595 30,595 30,425 80,425" fill="none" stroke="#C75300" stroke-width="3.5" stroke-linejoin="round" stroke-dasharray="10 7" marker-end="url(#head-orange)"/>
+<rect x="730" y="648" width="92" height="34.400000000000006" rx="4" fill="white" fill-opacity="0.97"/>
+<text x="735" y="670" font-size="20" font-weight="500" fill="#000000"><tspan x="735" dy="0">Egress</tspan></text>
+<text x="80" y="666" font-size="21" font-weight="400" fill="#000000"><tspan x="80" dy="0">Policy-allowed egress.</tspan><tspan x="80" dy="27.720000000000002">Private endpoint traffic</tspan><tspan x="80" dy="27.720000000000002">stays private.</tspan></text>
+<polyline points="210,1090 210,1070 65,1070 65,842 80,842" fill="none" stroke="#5C2D91" stroke-width="3.5" stroke-linejoin="round" stroke-dasharray="10 7" marker-end="url(#head-purple)"/>
+<polyline points="340,842 390,842" fill="none" stroke="#5C2D91" stroke-width="3.5" stroke-linejoin="round" stroke-dasharray="10 7" marker-end="url(#head-purple)"/>
+<polyline points="680,842 770,842 770,580 865,580" fill="none" stroke="#5C2D91" stroke-width="3.5" stroke-linejoin="round" stroke-dasharray="10 7" marker-end="url(#head-purple)"/>
+<rect x="730" y="735" width="107" height="34.400000000000006" rx="4" fill="white" fill-opacity="0.97"/>
+<text x="735" y="757" font-size="20" font-weight="500" fill="#000000"><tspan x="735" dy="0">kubectl</tspan></text>
+<text x="80" y="966" font-size="21" font-weight="400" fill="#000000"><tspan x="80" dy="0">Entra authentication + Kubernetes authorization</tspan><tspan x="80" dy="27.720000000000002">Administration does not use the app ingress.</tspan></text>
+<polyline points="1375,1142 1400,1142 1400,867 1360,867 1360,760 1390,760" fill="none" stroke="#64748B" stroke-width="3.5" stroke-linejoin="round" stroke-dasharray="10 7" marker-end="url(#head-gray)"/>
+<rect x="1425" y="852" width="185" height="34.400000000000006" rx="4" fill="white" fill-opacity="0.97"/>
+<text x="1430" y="874" font-size="20" font-weight="500" fill="#000000"><tspan x="1430" dy="0">ACR image pulls</tspan></text>
+<polyline points="1695,610 1695,650 1980,650 1980,1065 1690,1065 1690,1090" fill="none" stroke="#5C2D91" stroke-width="3.5" stroke-linejoin="round" stroke-dasharray="10 7" marker-end="url(#head-purple)"/>
+<rect x="1715" y="1038" width="290" height="34.400000000000006" rx="4" fill="white" fill-opacity="0.97"/>
+<text x="1720" y="1060" font-size="20" font-weight="500" fill="#000000"><tspan x="1720" dy="0">Secrets / workload identity</tspan></text>
+<polyline points="1950,938 2020,938 2020,1380 1980,1380" fill="none" stroke="#0C8599" stroke-width="3.5" stroke-linejoin="round" stroke-dasharray="10 7" marker-end="url(#head-teal)"/>
+<rect x="1810" y="1272" width="188" height="34.400000000000006" rx="4" fill="white" fill-opacity="0.97"/>
+<text x="1815" y="1294" font-size="20" font-weight="500" fill="#000000"><tspan x="1815" dy="0">Logs + metrics</tspan></text>
+<text x="50" y="1301" font-size="23" font-weight="650" fill="#000000"><tspan x="50" dy="0">FLOW LEGEND</tspan></text>
+<polyline points="60,1332 125,1332" fill="none" stroke="#0078D4" stroke-width="3.5" stroke-linejoin="round" marker-end="url(#head-blue)"/>
+<text x="145" y="1340" font-size="22" font-weight="400" fill="#000000"><tspan x="145" dy="0">Application requests</tspan></text>
+<polyline points="60,1372 125,1372" fill="none" stroke="#5C2D91" stroke-width="3.5" stroke-linejoin="round" stroke-dasharray="10 7" marker-end="url(#head-purple)"/>
+<text x="145" y="1380" font-size="22" font-weight="400" fill="#000000"><tspan x="145" dy="0">Administration / identity / secrets</tspan></text>
+<polyline points="60,1412 125,1412" fill="none" stroke="#C75300" stroke-width="3.5" stroke-linejoin="round" stroke-dasharray="10 7" marker-end="url(#head-orange)"/>
+<text x="145" y="1420" font-size="22" font-weight="400" fill="#000000"><tspan x="145" dy="0">Controlled outbound traffic</tspan></text>
+<polyline points="60,1452 125,1452" fill="none" stroke="#0C8599" stroke-width="3.5" stroke-linejoin="round" stroke-dasharray="10 7" marker-end="url(#head-teal)"/>
+<text x="145" y="1460" font-size="22" font-weight="400" fill="#000000"><tspan x="145" dy="0">Observability</tspan></text>
+<text x="50" y="1533" font-size="23" font-weight="650" fill="#000000"><tspan x="50" dy="0">Ingress: Client HTTPS -&gt; Application Gateway/WAF -&gt; internal gateway HTTPS (10.221.8.10) -&gt; /app-a or /app-b</tspan></text>
+<text x="50" y="1577" font-size="22" font-weight="400" fill="#000000"><tspan x="50" dy="0">Lab notes: certificates expire after 30 days; trust the lab CA to avoid browser warnings. Running cost: approximately $85-110/day.</tspan></text>
+<text x="50" y="1613" font-size="19" font-weight="400" fill="#000000"><tspan x="50" dy="0">Schematic based on the supplied lab description and prior lab context, not a live Azure inventory. Subnet placement and backend pod TLS are not asserted.</tspan></text>
+</g></svg>
