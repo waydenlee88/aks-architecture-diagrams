@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AKS Architecture Diagrams</title>
+<meta name="description" content="Visual guides to AKS ingress, platform operations, and storage, drawn from real lab deployments.">
+<meta property="og:title" content="AKS Architecture Diagrams">
+<meta property="og:description" content="22 diagrams and guides: ingress, platform operations, and storage on Azure Kubernetes Service.">
+<meta property="og:image" content="https://waydenlee88.github.io/aks-architecture-diagrams/assets/social-preview.png">
+<style>
+:root{--bg:#f6f8fb;--panel:#fff;--ink:#0f172a;--mute:#475569;--line:#e2e8f0;--brand:#0b6bcb;--brand-ink:#fff;--chip:#eaf2fb;--shadow:0 6px 24px rgba(15,23,42,.08)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0b1220;--panel:#111a2e;--ink:#e6edf7;--mute:#9fb0c8;--line:#22314d;--brand:#4aa3ff;--brand-ink:#04101f;--chip:#16243d;--shadow:0 6px 24px rgba(0,0,0,.4)}}
+:root[data-theme=dark]{--bg:#0b1220;--panel:#111a2e;--ink:#e6edf7;--mute:#9fb0c8;--line:#22314d;--brand:#4aa3ff;--brand-ink:#04101f;--chip:#16243d;--shadow:0 6px 24px rgba(0,0,0,.4)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
+a{color:var(--brand)}
+.wrap{max-width:1180px;margin:0 auto;padding:0 16px}
+header.hero{padding:44px 0 24px}
+.eyebrow{font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--brand);font-weight:700}
+h1{font-size:clamp(30px,5vw,48px);line-height:1.08;margin:8px 0 10px;letter-spacing:-.02em}
+.lead{max-width:680px;color:var(--mute);font-size:18px;margin:0 0 18px}
+.cta{display:flex;flex-wrap:wrap;gap:10px}
+.btn{display:inline-flex;align-items:center;gap:6px;padding:9px 14px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--ink);text-decoration:none;font-weight:600;font-size:14px;cursor:pointer}
+.btn.primary{background:var(--brand);border-color:var(--brand);color:var(--brand-ink)}
+.btn:focus-visible,.card:focus-visible,.chip:focus-visible,input:focus-visible{outline:3px solid var(--brand);outline-offset:2px}
+.toolbar{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);padding:12px 0}
+.toolbar .wrap{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:999px;padding:6px 14px;font-size:14px;font-weight:600;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--brand);border-color:var(--brand);color:var(--brand-ink)}
+.chip small{opacity:.7;font-weight:500;margin-left:4px}
+input[type=search]{flex:1;min-width:180px;max-width:320px;margin-left:auto;padding:8px 12px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font:inherit}
+main{padding:22px 0 60px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:var(--shadow);cursor:pointer;display:flex;flex-direction:column;transition:transform .15s ease,box-shadow .15s ease;text-align:left;padding:0;color:inherit;font:inherit}
+.card:hover{transform:translateY(-3px)}
+.card img{width:100%;aspect-ratio:16/10;object-fit:cover;object-position:top left;background:#fff;border-bottom:1px solid var(--line);display:block}
+.card .body{padding:12px 14px 14px}
+.card h3{margin:0 0 4px;font-size:16px;line-height:1.25}
+.card p{margin:0;color:var(--mute);font-size:14px}
+.badge{display:inline-block;margin-top:8px;font-size:12px;padding:2px 8px;border-radius:999px;background:var(--chip);color:var(--ink);border:1px solid var(--line)}
+.empty{display:none;text-align:center;color:var(--mute);padding:40px 0}
+dialog{border:0;padding:0;background:transparent;max-width:min(1400px,96vw);width:96vw}
+dialog::backdrop{background:rgba(2,6,16,.78)}
+.lb{background:var(--panel);border-radius:16px;overflow:hidden;display:flex;flex-direction:column;max-height:94vh}
+.lb header{display:flex;gap:12px;align-items:flex-start;justify-content:space-between;padding:14px 16px;border-bottom:1px solid var(--line)}
+.lb h2{margin:0;font-size:18px}.lb p{margin:2px 0 0;color:var(--mute);font-size:14px}
+.lb .imgwrap{overflow:auto;background:#fff;flex:1}
+.lb img{display:block;width:100%;height:auto}
+.lb footer{display:flex;flex-wrap:wrap;gap:10px;padding:12px 16px;border-top:1px solid var(--line);align-items:center}
+.lb footer .sp{margin-left:auto;color:var(--mute);font-size:13px}
+.x{border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:10px;width:36px;height:36px;font-size:18px;cursor:pointer;flex:none}
+footer.site{border-top:1px solid var(--line);padding:24px 0 40px;color:var(--mute);font-size:14px}
+@media (prefers-reduced-motion:reduce){.card{transition:none}}
+</style>
+</head>
+<body>
+<header class="hero"><div class="wrap">
+  <div class="eyebrow">Azure · AKS · Kubernetes</div>
+  <h1>AKS Architecture Diagrams</h1>
+  <p class="lead">See how traffic, platform services, and storage fit together on Azure Kubernetes Service. 22 diagrams from real lab deployments, each with a guide.</p>
+  <div class="cta">
+    <a class="btn primary" href="assets/atlas/traffic-flow-atlas.html">🧭 Interactive traffic atlas</a>
+    <a class="btn" href="https://github.com/waydenlee88/aks-architecture-diagrams">View on GitHub</a>
+    <a class="btn" href="https://github.com/waydenlee88/aks-architecture-diagrams/blob/main/docs/README.md">Read the guides</a>
+  </div>
+</div></header>
+<div class="toolbar"><div class="wrap">
+  <div class="chips" id="chips" role="group" aria-label="Filter by section"></div>
+  <input type="search" id="q" placeholder="Search: WAF, SMB, identity" aria-label="Search diagrams">
+</div></div>
+<main><div class="wrap">
+  <div class="grid" id="grid"></div>
+  <div class="empty" id="empty">No diagrams match that search.</div>
+</div></main>
+<dialog id="dlg"><div class="lb" id="lb">
+  <header><div><h2 id="lt"></h2><p id="ls"></p><span class="badge" id="lstat" hidden></span></div><button class="x" id="close" aria-label="Close">✕</button></header>
+  <div class="imgwrap"><img id="li" alt=""></div>
+  <footer>
+    <a class="btn primary" id="lg" target="_blank" rel="noopener">Open the guide</a>
+    <a class="btn" id="lp" target="_blank" rel="noopener">Full-size PNG</a>
+    <button class="btn" id="prev">← Prev</button><button class="btn" id="next">Next →</button>
+    <span class="sp">Use ← → keys · Esc to close</span>
+  </footer>
+</div></dialog>
+<footer class="site"><div class="wrap">Created by Wayden Lee · <a href="https://github.com/waydenlee88">github.com/waydenlee88</a>. Learning notes from lab environments; not official Microsoft guidance. Hostnames, IDs and public IPs are replaced with placeholders.</div></footer>
+<script>
+const CARDS = [{"slug": "00-lab3-architecture", "group": "ingress", "title": "Advanced Private AKS Platform (Lab 3)", "short": "Hub-and-spoke private AKS with WAF, private API, firewall egress.", "status": "", "thumb": "assets/thumbs/00-lab3-architecture.png", "png": "assets/diagrams/ingress/00-lab3-architecture.png", "guide": "https://github.com/waydenlee88/aks-architecture-diagrams/blob/main/docs/ingress/00-lab3-architecture.md"}, {"slug": "01-routing-evolution", "group": "ingress", "title": "Routing Evolution: LoadBalancer \u2192 NGINX \u2192 Gateway API", "short": "Three ingress stages on one AKS lab, shown as alternatives in time.", "status": "", "thumb": "assets/thumbs/01-routing-evolution.png", "png": "assets/diagrams/ingress/01-routing-evolution.png", "guide": "https://github.com/waydenlee88/aks-architecture-diagrams/blob/main/docs/ingress/01-routing-evolution.md"}, {"slug": "02-agc", "group": "ingress", "title": "Application Gateway for Containers (AGC)", "short": "Azure-managed L7 routing that runs outside the cluster.", "status": "", "thumb": "assets/thumbs/02-agc.png", "png": "assets/diagrams/ingress/02-agc.png", "guide": "https://github.com/waydenlee88/aks-architecture-diagrams/blob/main/docs/ingress/02-agc.md"}, {"slug": "03-regional-waf", "group": "ingress", "title": "Regional WAF in Front of Private AKS", "short": "Application Gateway WAF_v2 as a public boundary to a private gateway.", "status": "", "thumb": "assets/thumbs/03-regional-waf.png", "png": "assets/diagrams/ingress/03-regional-waf.png", "guide": "https://github.com/waydenlee88/aks-architecture-diagrams/blob/main/docs/ingress/03-regional-waf.md"}, {"slug": "04-apim", "group": "ingress", "title": "API Management in Front of Private AKS APIs", "short": "APIM policies, keys and rate limits governing private APIs.", "status": "", "thumb": "assets/thumbs/04-apim.png", "png": "assets/diagrams/ingress/04-apim.png", "guide": "https://github.com/waydenlee88/aks-architecture-diagrams/blob/main/docs/ingress/04-apim.md"}, {"slug": "05-front-door", "group": "ingress", "title": "Front Door \u2192 Regional WAF \u2192 Private AKS", "short": "Global edge in front of a regional WAF and private cluster.", "status": "", "thumb": "assets/thumbs/05-front-door.png", "png": "assets/diagrams/ingress/05-front-door.png", "guide": "https://github.com/waydenlee88/aks-architecture-diagrams/blob/main/docs/ingress/05-front-door.md"}, {"slug": "06-enterprise-ingress", "group": "ingress", "title": "Enterprise Ingress: HTTPS End to Edge", "short": "TLS at the WAF and again at the internal gateway.", "status": "", "thumb": "assets/thumbs/06-enterprise-ingress.png", "png": "assets/diagrams/ingress/06-enterprise-ingress.png", "guide": "https://github.com/waydenlee88/aks-architecture-diagrams/blob/main/docs/ingress/06-enterprise-ingress.md"}, {"slug": "07-enterprise-platform", "group": "ingress", "title": "Enterprise Platform: Network, DNS, Identity, Operations", "short": "Everything around the ingress: DNS, firewall, private endpoints, identity.", "status": "", "thumb": "assets/thumbs/07-enterprise-platform.png", "png": "assets/diagrams/ingress/07-enterprise-platform.png", "guide": "https://github.com/waydenlee88/aks-architecture-diagrams/blob/main/docs/ingress/07-enterprise-platform.md"}, {"slug": "identity-architecture", "group": "platform-ops", "title": "Identity: Human Access vs Pod Service Access", "short": "Authentication, authorization, and workload identity.", "status": "", "thumb": "assets/thumbs/identity-architecture.png", "png": "assets/diagrams/platform-ops/identity-architecture.png", "guide": "https://github.com/waydenlee88/aks-architecture-diagrams/blob/main/docs/platform-ops/identity-architecture.md"}, {"slug": "monitoring-architecture", "group": "platform-ops", "title": "Monitoring: Logs and Metrics Take Different Paths", "short": "Container Insights, Managed Prometheus, Grafana and alerts.", "status": "", "thumb": "assets/thumbs/monitoring-architecture.png", "png": "assets/diagrams/platform-ops/monitoring-architecture.png", "guide": "https://github.com/waydenlee88/aks-architecture-diagrams/blob/main/docs/platform-ops/monitoring-architecture.md"}, {"slug": "policy-architecture", "group": "platform-ops", "title": "Policy: Azure Resource Governance vs Kubernetes Admission", "short": "RBAC, Azure Policy, Gatekeeper, and NetworkPolicy boundaries.", "status": "", "thumb": "assets/thumbs/policy-architecture.png", "png": "assets/diagrams/platform-ops/policy-architecture.png", "guide": "https://github.com/waydenlee88/aks-architecture-diagrams/blob/main/docs/platform-ops/policy-architecture.md"}, {"slug": "shared-architecture", "group": "storage", "title": "Shared Foundation: Seven Storage Paths", "short": "The common foundation all seven storage paths hang off.", "status": "deployed", "thumb": "assets/thumbs/shared-architecture.png", "png": "assets/diagrams/storage/shared-architecture.png", "guide": "https://github.com/waydenlee88/aks-architecture-diagrams/blob/main/docs/storage/shared-architecture.md"}, {"slug": "lifecycle", "group": "storage", "title": "Volume Lifecycle: Objects Orchestrate, Bytes Bypass Them", "short": "PVC, PV and StorageClass vs the real data path.", "status": "conceptual", "thumb": "assets/thumbs/lifecycle.png", "png": "assets/diagrams/storage/lifecycle.png", "guide": "https://github.com/waydenlee88/aks-architecture-diagrams/blob/main/docs/storage/lifecycle.md"}, {"slug": "disk", "group": "storage", "title": "Azure Disk: Provision, Attach, Then Block I/O", "short": "Node-attached block storage for single-node access.", "status": "deployed", "thumb": "assets/thumbs/disk.png", "png": "assets/diagrams/storage/disk.png", "guide": "https://github.com/waydenlee88/aks-architecture-diagrams/blob/main/docs/storage/disk.md"}, {"slug": "files-smb", "group": "storage", "title": "Azure Files SMB: Network Works, Session Auth Fails", "short": "A real failure: DNS and TCP fine, SMB session denied.", "status": "deployed, blocked", "thumb": "assets/thumbs/files-smb.png", "png": "assets/diagrams/storage/files-smb.png", "guide": "https://github.com/waydenlee88/aks-architecture-diagrams/blob/main/docs/storage/files-smb.md"}, {"slug": "files-nfs", "group": "storage", "title": "Azure Files NFS 4.1: Private Shared File Path", "short": "RWX over NFS with private endpoint and UID/GID permissions.", "status": "deployed", "thumb": "assets/thumbs/files-nfs.png", "png": "assets/diagrams/storage/files-nfs.png", "guide": "https://github.com/waydenlee88/aks-architecture-diagrams/blob/main/docs/storage/files-nfs.md"}, {"slug": "blob-fuse2", "group": "storage", "title": "BlobFuse2: FUSE Cache to Authenticated Object Storage", "short": "A mounted Blob path is an object-storage translation layer.", "status": "deployed", "thumb": "assets/thumbs/blob-fuse2.png", "png": "assets/diagrams/storage/blob-fuse2.png", "guide": "https://github.com/waydenlee88/aks-architecture-diagrams/blob/main/docs/storage/blob-fuse2.md"}, {"slug": "blob-nfs3", "group": "storage", "title": "Blob NFS 3.0: A Separate, Creation-Time Architecture", "short": "Illustrative only. Needs its own account with HNS + NFS 3.", "status": "optional, not deployed", "thumb": "assets/thumbs/blob-nfs3.png", "png": "assets/diagrams/storage/blob-nfs3.png", "guide": "https://github.com/waydenlee88/aks-architecture-diagrams/blob/main/docs/storage/blob-nfs3.md"}, {"slug": "anf-native", "group": "storage", "title": "Azure NetApp Files: Manual Backend, Native NFS PV", "short": "A static PV pointing at a manually created ANF export.", "status": "deployed", "thumb": "assets/thumbs/anf-native.png", "png": "assets/diagrams/storage/anf-native.png", "guide": "https://github.com/waydenlee88/aks-architecture-diagrams/blob/main/docs/storage/anf-native.md"}, {"slug": "anf-trident", "group": "storage", "title": "ANF with Trident CSI: Optional Dynamic Provisioning", "short": "Illustrative. Adds a vendor CSI provisioning plane.", "status": "optional, not deployed", "thumb": "assets/thumbs/anf-trident.png", "png": "assets/diagrams/storage/anf-trident.png", "guide": "https://github.com/waydenlee88/aks-architecture-diagrams/blob/main/docs/storage/anf-trident.md"}, {"slug": "acs-san", "group": "storage", "title": "Azure Container Storage with Elastic SAN", "short": "Remote iSCSI block storage with its own association and network controls.", "status": "deployed", "thumb": "assets/thumbs/acs-san.png", "png": "assets/diagrams/storage/acs-san.png", "guide": "https://github.com/waydenlee88/aks-architecture-diagrams/blob/main/docs/storage/acs-san.md"}, {"slug": "acs-nvme", "group": "storage", "title": "ACS Local NVMe: Fast, Node-Local, Explicitly Ephemeral", "short": "Fast local storage that is lost with the node.", "status": "deployed, ephemeral", "thumb": "assets/thumbs/acs-nvme.png", "png": "assets/diagrams/storage/acs-nvme.png", "guide": "https://github.com/waydenlee88/aks-architecture-diagrams/blob/main/docs/storage/acs-nvme.md"}];
+const LABEL = {all:"All", ingress:"Ingress", "platform-ops":"Platform ops", storage:"Storage"};
+let group="all", term="", view=[], idx=0;
+const $=id=>document.getElementById(id);
+function chips(){
+  const c=$("chips"); c.innerHTML="";
+  Object.keys(LABEL).forEach(k=>{
+    const n = k==="all"?CARDS.length:CARDS.filter(x=>x.group===k).length;
+    const b=document.createElement("button"); b.className="chip"; b.setAttribute("aria-pressed",String(group===k));
+    b.innerHTML=LABEL[k]+"<small>"+n+"</small>"; b.onclick=()=>{group=k;render();chips()}; c.appendChild(b);
+  });
+}
+function esc(s){return s.replace(/[&<>"]/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[m]))}
+function render(){
+  view = CARDS.filter(x=>(group==="all"||x.group===group) && (x.title+" "+x.short+" "+x.status+" "+x.slug).toLowerCase().includes(term));
+  $("grid").innerHTML = view.map((x,i)=>`<button class="card" data-i="${i}" aria-label="Open ${esc(x.title)}">
+    <img loading="lazy" src="${x.thumb}" alt="${esc(x.title)} diagram preview"><div class="body"><h3>${esc(x.title)}</h3><p>${esc(x.short)}</p>
+    ${x.status?`<span class="badge">${esc(x.status)}</span>`:""}</div></button>`).join("");
+  $("empty").style.display = view.length?"none":"block";
+  document.querySelectorAll(".card").forEach(el=>el.onclick=()=>open(+el.dataset.i));
+}
+function open(i){
+  idx=(i+view.length)%view.length; const x=view[idx];
+  $("lt").textContent=x.title; $("ls").textContent=x.short; $("li").src=x.png; $("li").alt=x.title;
+  const s=$("lstat"); s.hidden=!x.status; s.textContent=x.status;
+  $("lg").href=x.guide; $("lp").href=x.png;
+  if(!$("dlg").open) $("dlg").showModal();
+}
+$("close").onclick=()=>$("dlg").close();
+$("dlg").addEventListener("click",e=>{if(e.target===$("dlg"))$("dlg").close()});
+$("prev").onclick=()=>open(idx-1); $("next").onclick=()=>open(idx+1);
+document.addEventListener("keydown",e=>{if(!$("dlg").open)return; if(e.key==="ArrowLeft")open(idx-1); if(e.key==="ArrowRight")open(idx+1)});
+$("q").addEventListener("input",e=>{term=e.target.value.trim().toLowerCase();render()});
+chips(); render();
+</script>
+</body>
+</html>
